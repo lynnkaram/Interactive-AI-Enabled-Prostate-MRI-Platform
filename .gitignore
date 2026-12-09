@@ -1,0 +1,15 @@
+# Patient-derived data: never commit
+results/
+exports/
+demo/
+*.dcm
+*.nii
+*.nii.gz
+*.nrrd
+
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+.env
