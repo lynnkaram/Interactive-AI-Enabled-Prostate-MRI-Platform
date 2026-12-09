@@ -12,7 +12,7 @@ Built on public, de-identified PROSTATEx data. **Research prototype only, not fo
 
 ## Architecture
 
-![Architecture](docs/architecture.svg)
+<img width="900" height="827" alt="architecture" src="https://github.com/user-attachments/assets/771f7784-4418-42a6-b9a4-33b0f7a43ad8" />
 
 Read top to bottom. Every step reads from or writes to Orthanc, which holds all scans, segmentations and review labels.
 
