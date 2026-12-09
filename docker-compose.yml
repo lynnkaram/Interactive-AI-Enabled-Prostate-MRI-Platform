@@ -1,0 +1,18 @@
+# Orthanc (mini PACS) with DICOMweb. Start: docker compose up -d   Stop: docker compose stop
+services:
+  orthanc:
+    image: orthancteam/orthanc
+    container_name: orthanc
+    ports:
+      - "8042:8042"   # web page + DICOMweb (used by OHIF, MONAI Label, scripts)
+      - "4242:4242"   # classic DICOM port (not used here)
+    environment:
+      DICOM_WEB_PLUGIN_ENABLED: "true"
+      ORTHANC__REGISTERED_USERS: '{"orthanc": "orthanc"}'   # local demo only
+    volumes:
+      - orthanc-data:/var/lib/orthanc/db                    # scans survive restarts
+    restart: unless-stopped
+
+volumes:
+  orthanc-data:
+    name: orthanc-data
