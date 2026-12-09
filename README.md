@@ -1,4 +1,4 @@
-# Prostate MRI AI Platform: human-in-the-loop prototype
+# Interactive AI Enabled Prostate MRI Platform: human-in-the-loop prototype
 
 A small, locally run version of a hospital AI workflow for prostate MRI:
 
