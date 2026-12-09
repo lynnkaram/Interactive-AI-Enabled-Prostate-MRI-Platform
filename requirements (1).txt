@@ -1,0 +1,11 @@
+# Python 3.11 (conda env "monai"). Versions are the ones the prototype was built and tested with.
+monailabel==0.8.8        # AI server; also installs MONAI, PyTorch and the bundled OHIF viewer
+highdicom==0.29.1        # write/read DICOM SEG
+pydicom==3.0.2
+SimpleITK==2.5.8         # image geometry, resampling, NIfTI
+nibabel==5.5.0
+numpy==2.4.6
+requests==2.34.2         # talk to Orthanc and MONAI Label
+fastapi==0.165.2         # review panel
+uvicorn==0.56.0
+idc-index                # download PROSTATEx from NCI Imaging Data Commons
