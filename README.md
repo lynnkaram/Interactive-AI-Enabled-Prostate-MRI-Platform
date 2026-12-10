@@ -46,7 +46,7 @@ git clone https://github.com/lynnkaram/Interactive-AI-Enabled-Prostate-MRI-Platf
 cd Interactive-AI-Enabled-Prostate-MRI-Platform
 
 # 1. Orthanc
-docker compose up -d                 # open http://localhost:8042 (user/password: orthanc / orthanc)
+docker compose up -d          # open http://localhost:8042 (user/password: orthanc / orthanc)
 
 # 2. Python environment
 conda create -n monai -c conda-forge --override-channels python=3.11 -y
