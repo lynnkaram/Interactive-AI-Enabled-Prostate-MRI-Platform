@@ -36,7 +36,7 @@ import SimpleITK as sitk
 ORTHANC = "http://localhost:8042"
 AUTH = ("orthanc", "orthanc")
 OUT = os.path.expanduser("~/prostate_platform/results/comparison.csv")
-DEFAULT_PATIENTS = ["ProstateX-0004", "ProstateX-0007", "ProstateX-0009", "ProstateX-0012"]
+DEFAULT_PATIENTS = ["ProstateX-0004", "ProstateX-0007", "ProstateX-0009", "ProstateX-0012", "ProstateX-0196"]
 AI_NAME = "AI prostate_mri_anatomy v1"
 T2 = "t2_tse_tra"
 
