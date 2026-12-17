@@ -1,5 +1,10 @@
 # Python 3.11 (conda env "monai"). Versions are the ones the prototype was built and tested with.
-monailabel==0.8.8        # AI server; also installs MONAI, PyTorch and the bundled OHIF viewer
+# PyTorch is pinned first: newer versions (2.16+) break MONAI with
+# "AttributeError: module 'torch.jit' has no attribute 'interface'".
+torch==2.15.0
+torchvision==0.29.2
+pytorch-ignite==0.5.5
+monailabel==0.8.8        # AI server; also installs MONAI and the bundled OHIF viewer
 highdicom==0.29.1        # write/read DICOM SEG
 pydicom==3.0.2
 SimpleITK==2.5.8         # image geometry, resampling, NIfTI
