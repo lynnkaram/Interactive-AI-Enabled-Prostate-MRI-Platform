@@ -258,6 +258,7 @@ requirements.txt       Python packages (tested versions)
 - `prostate_mri_anatomy` expects centre-cropped input. It fails on ProstateX-0012 (central gland placed outside the prostate), which the review workflow catches as a rejection.
 - Accept/Edit/Reject live in a separate panel, not inside OHIF.
 - The local demo uses a shared default password and plain HTTP.
+- No cancer-detection model or fine-tuning run is included yet; both are planned for future development.
 
 ## Data and model credits
 
