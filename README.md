@@ -37,7 +37,7 @@ Read top to bottom. Every step reads from or writes to Orthanc, which holds all 
 - macOS, Linux or Windows; tested on a MacBook Air M4 (CPU only, 16 GB+ RAM recommended)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - [Miniconda](https://docs.conda.io/en/latest/miniconda.html) (or any Python 3.11)
-- About 5 GB disk (models about 1 GB, 4 patients about 200 MB)
+- About 5 GB disk (models about 1 GB, 5 patients about 200 MB)
 
 ## Install (one time)
 
