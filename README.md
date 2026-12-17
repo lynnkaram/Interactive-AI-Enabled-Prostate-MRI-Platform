@@ -226,6 +226,8 @@ This prints Dice and volumes for each patient and saves them to `results/compari
 **6. Export curated annotations for training**
 
 ```bash
+conda activate monai
+cd Interactive-AI-Enabled-Prostate-MRI-Platform
 python scripts/export_verified.py
 ```
 
