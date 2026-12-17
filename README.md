@@ -82,9 +82,11 @@ monailabel start_server --app ~/monai_apps/monaibundle \
   --conf models prostate_mri_anatomy
 ```
 
-Wait for `Uvicorn running on http://0.0.0.0:8000`, leave that window open, and open a **second** Terminal tab (**⌘ + T** on a Mac), then run `conda activate monai` in it:
+Wait for `Uvicorn running on http://0.0.0.0:8000`, leave that window open, and open a **second** Terminal tab (**⌘ + T** on a Mac). A new tab starts in your home folder, so go back into the repo folder first:
 
 ```bash
+conda activate monai
+cd Interactive-AI-Enabled-Prostate-MRI-Platform   # or wherever you cloned it
 python scripts/review_panel.py        # review panel at http://127.0.0.1:8100
 ```
 
