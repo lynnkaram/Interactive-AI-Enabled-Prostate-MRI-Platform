@@ -213,11 +213,9 @@ python scripts/review.py ALL queue
 
 **5. Compare AI with expert outlines**
 
-The review panel keeps tab 2 busy, so open a **third** tab (**⌘ + T**) for the commands in this section. As with every new tab, first activate the environment and go into the repo folder:
+Run this in the third tab from step 1:
 
 ```bash
-conda activate monai
-cd Interactive-AI-Enabled-Prostate-MRI-Platform
 python scripts/compare_expert.py
 ```
 
@@ -225,13 +223,12 @@ This prints Dice and volumes for each patient and saves them to `results/compari
 
 **6. Export curated annotations for training**
 
+In the same tab:
+
 ```bash
-conda activate monai
-cd Interactive-AI-Enabled-Prostate-MRI-Platform
 python scripts/export_verified.py
 ```
-
-Writes `exports/verified_<date-time>/` containing:
+This writes `exports/verified_<date-time>/` containing:
 - `imagesTr/`: T2 scans as NIfTI;
 - `labelsTr/`: masks, with 0 = background, 1 = central gland, 2 = peripheral zone;
 - `dataset.json`: in nnU-Net v2 format;
