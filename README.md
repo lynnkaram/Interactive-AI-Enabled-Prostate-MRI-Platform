@@ -59,10 +59,10 @@ monailabel apps --download --name monaibundle --output ~/monai_apps
 
 ### Data
 
-Four PROSTATEx patients that have expert zone outlines (PROSTATEx-Seg-Zones):
+Five PROSTATEx patients with expert zone outlines (PROSTATEx-Seg-Zones); ProstateX-0196 also has clinically significant cancer:
 
 ```bash
-python -c 'from idc_index import IDCClient; IDCClient().download_from_selection(patientId=["ProstateX-0004","ProstateX-0007","ProstateX-0009","ProstateX-0012"], downloadDir="prostate_data")'
+python -c 'from idc_index import IDCClient; IDCClient().download_from_selection(patientId=["ProstateX-0004","ProstateX-0007","ProstateX-0009","ProstateX-0012","ProstateX-0196"], downloadDir="prostate_data")'
 ```
 
 Then in Orthanc (http://localhost:8042): **Upload**, select the `prostate_data` folder, **Start the upload**. Errors on `.DS_Store` files are harmless.
