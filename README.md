@@ -47,9 +47,7 @@ Open a second terminal (**⌘ + T** on a Mac) and run `conda activate monai`, th
 python run_ai.py
 ```
 
-**2. Read.** 
-
-In the review panel, click **Open in viewer**. For multiparametric reading, use OHIF's **Basic Viewer**: layout **1 × 3**, drag in the T2 (`t2_tse_tra`), ADC (`…_ADC`) and high-b (`…CALC_BVAL`) series, and turn on **˅ → Image Slice Sync**.
+**2. Read.** In the review panel, click **Open in viewer**. For multiparametric reading, use OHIF's **Basic Viewer**: layout **1 × 3**, drag in the T2 (`t2_tse_tra`), ADC (`…_ADC`) and high-b (`…CALC_BVAL`) series, and turn on **˅ → Image Slice Sync**.
 
 <!-- GIF: docs/mpmri.gif -->
 
