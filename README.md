@@ -41,7 +41,7 @@ Read top to bottom. Every step reads from or writes to Orthanc, which holds all 
 
 ## Install (one time)
 
-Run these one block at a time. The commands contain no `#` comments, so they paste cleanly into any terminal, including the Mac's default zsh.
+Run these one block at a time. 
 
 **1. Download the code and start Orthanc.** Orthanc's page is then at http://localhost:8042 (user and password: `orthanc` / `orthanc`).
 
