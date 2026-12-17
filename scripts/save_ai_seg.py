@@ -207,33 +207,28 @@ def build_seg(dicom_files, mask_img, labels, model, series_number=900):
 
 
 # ---------- main ----------
-def main():
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("patient_id")
-    p.add_argument("--series", default="t2_tse_tra")
-    p.add_argument("--model", default="prostate_mri_anatomy")
-    a = p.parse_args()
-
+def process(patient_id, series="t2_tse_tra", model="prostate_mri_anatomy"):
+    """Run one model on one patient's series and store the result in Orthanc as DICOM SEG."""
     os.makedirs(OUT_DIR, exist_ok=True)
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M")
-    stem = os.path.join(OUT_DIR, f"{a.patient_id}_{a.model}_{stamp}")
+    stem = os.path.join(OUT_DIR, f"{patient_id}_{model}_{stamp}")
 
-    print(f"1/5 Finding {a.series} for {a.patient_id} in Orthanc")
-    series_uid, instance_ids = find_series(a.patient_id, a.series)
+    print(f"1/5 Finding {series} for {patient_id} in Orthanc")
+    series_uid, instance_ids = find_series(patient_id, series)
 
     print("2/5 Reading the model's labels from MONAI Label")
-    labels = model_labels(a.model)
+    labels = model_labels(model)
     print("    ", labels)
 
     print("3/5 Running the model (about 30 s on CPU)")
-    mask_path = run_model(a.model, series_uid, stem + "_raw")
+    mask_path = run_model(model, series_uid, stem + "_raw")
     mask = clean_labels(sitk.ReadImage(mask_path), len(labels))
 
     print("4/5 Building the DICOM SEG")
     with tempfile.TemporaryDirectory() as tmp:
         download_series(instance_ids, tmp)
         files = sitk.ImageSeriesReader.GetGDCMSeriesFileNames(tmp)
-        seg, summary = build_seg(files, mask, labels, a.model)
+        seg, summary = build_seg(files, mask, labels, model)
     seg.save_as(stem + "_SEG.dcm")
 
     print("5/5 Uploading to Orthanc")
@@ -241,7 +236,17 @@ def main():
 
     print("\nDone. Volumes (mL):", summary)
     print("Saved:", mask_path, "and", stem + "_SEG.dcm")
-    print("Reload the OHIF page; the new series is 'AI", a.model, "v1'.")
+    print("Reload the OHIF page; the new series is 'AI", model, "v1'.")
+    return summary
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("patient_id")
+    p.add_argument("--series", default="t2_tse_tra")
+    p.add_argument("--model", default="prostate_mri_anatomy")
+    a = p.parse_args()
+    process(a.patient_id, a.series, a.model)
 
 
 if __name__ == "__main__":
