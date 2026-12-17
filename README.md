@@ -67,7 +67,7 @@ monailabel apps --download --name monaibundle --output ~/monai_apps
 
 ### Data
 
-Five PROSTATEx patients with expert zone outlines (PROSTATEx-Seg-Zones); ProstateX-0196 also has clinically significant cancer:
+To start, try five PROSTATEx patients with expert zone outlines (PROSTATEx-Seg-Zones); ProstateX-0196 also has clinically significant cancer:
 
 ```bash
 python -c 'from idc_index import IDCClient; IDCClient().download_from_selection(patientId=["ProstateX-0004","ProstateX-0007","ProstateX-0009","ProstateX-0012","ProstateX-0196"], downloadDir="prostate_data")'
