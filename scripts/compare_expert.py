@@ -18,7 +18,7 @@ Definitions (written down because the label sets differ):
                       anterior stroma), the closest match to the AI's "central gland"
 
 Usage (Orthanc must be running; MONAI Label is not needed):
-    python compare_expert.py                       # the 4 default patients
+    python compare_expert.py                       # the 5 default patients
     python compare_expert.py ProstateX-0004 ProstateX-0007
 """
 import csv
