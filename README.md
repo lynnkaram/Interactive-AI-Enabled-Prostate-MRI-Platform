@@ -16,7 +16,7 @@ cd Interactive-AI-Enabled-Prostate-MRI-Platform
 bash install.sh
 ```
 
-This installs everything and loads five example patients into the PACS. It takes 10 to 20 minutes.
+This installs everything, downloads five example PROSTATEx patients from NCI Imaging Data Commons and loads them into the PACS. It takes 10 to 20 minutes.
 
 **Linux:** if Docker needs `sudo`, run `sudo usermod -aG docker $USER` once, then log out and back in.
 
@@ -31,15 +31,26 @@ Three browser tabs open automatically:
 
 | Tab | Address | Use it to |
 |---|---|---|
-| Review panel | http://127.0.0.1:8100 | Accept, edit or reject each AI result |
-| OHIF viewer | http://127.0.0.1:8000/ohif/ | Read and correct images |
-| Orthanc (PACS) | http://localhost:8042 (user and password: `orthanc`) | Browse studies and their labels |
+| **Review panel** | http://127.0.0.1:8100 | Accept, edit or reject each AI result |
+| **OHIF viewer** | http://127.0.0.1:8000/ohif/ | Read and correct images |
+| **Orthanc** (PACS) | http://localhost:8042 (user and password: `orthanc`) | Browse the downloaded studies, their segmentations and review labels |
 
 Keep this terminal open; **Ctrl + C** stops everything. The first start downloads the AI model and takes a few minutes.
+
+**Where things are saved** (all inside the repo folder, none of it is uploaded to GitHub):
+
+| What | Where |
+|---|---|
+| Example scans downloaded from NCI Imaging Data Commons | `data/`, and stored in **Orthanc** |
+| AI results, Dice table, review log | `results/` |
+| Training data exported from verified cases | `exports/` |
+| Server output, for troubleshooting | `logs/` |
 
 ## Use
 
 Open a second terminal (**⌘ + T** on a Mac) and run `conda activate monai`, then `cd` into the repo folder.
+
+In the steps below, **bold** marks what you click or see on screen, and `code` marks names you type or look for.
 
 **1. Run the AI** on every patient (patients that already have a result are skipped):
 
@@ -47,39 +58,39 @@ Open a second terminal (**⌘ + T** on a Mac) and run `conda activate monai`, th
 python run_ai.py
 ```
 
-**2. Read.** In the review panel, click **Open in viewer**. For multiparametric reading, use OHIF's **Basic Viewer**: layout **1 × 3**, drag in the T2 (`t2_tse_tra`), ADC (`…_ADC`) and high-b (`…CALC_BVAL`) series, and turn on **˅ → Image Slice Sync**.
+**2. Read.** In the **Review panel**, click **Open in viewer**. For multiparametric reading, open the study in OHIF's **Basic Viewer**, choose the **1 × 3** layout, drag in the `t2_tse_tra`, `…_ADC` and `…CALC_BVAL` series, and turn on **˅ → Image Slice Sync**. Double-click `AI prostate_mri_anatomy v1` to show the AI outline on T2.
 
 ![Reading T2, ADC and high-b side by side with the AI outline](docs/mpmri.gif)
 
-**3. Correct** (if needed). In OHIF **Segmentation** mode, fix the AI outline with the brush and eraser, then **Export → DICOM SEG → Create new series**, named `Reviewed prostate_mri_anatomy v1 <your initials>`.
+**3. Correct** (if needed). In OHIF's **Segmentation** mode, fix the AI outline with the **Brush** and **Eraser**. To save, click **⋯** next to the segmentation name, then **Download & Export → DICOM SEG** (under *Export*), and name the new series `Reviewed prostate_mri_anatomy v1 <your initials>`.
 
 ![Correcting the AI outline and saving it as a new series](docs/edit.gif)
 
-**4. Decide** in the review panel:
+**4. Decide** in the **Review panel**:
 
 | Button | When | Result |
 |---|---|---|
-| **Accept** | AI outline is correct | AI outline becomes training data |
-| **Edit** | You corrected it (press Refresh, pick your series first) | Your corrected copy becomes training data |
-| **Reject** | AI outline is unusable | Case is queued for a manual outline |
+| **Accept** | The AI outline is correct | The AI outline becomes training data |
+| **Edit** | You corrected it: press **Refresh**, then pick your series under **Corrected series** | Your corrected copy becomes training data |
+| **Reject** | The AI outline is unusable | The case is queued for a manual outline |
 
 The [review guide](docs/review_guide.md) explains each case in detail.
 
 ![Recording a decision in the review panel](docs/review.gif)
 
-**5. Compare with expert outlines** (Dice and volumes):
+**5. Compare with expert outlines** (Dice and volumes, saved to `results/comparison.csv`):
 
 ```bash
 python scripts/compare_expert.py
 ```
 
-**6. Export verified cases as training data** (nnU-Net / MONAI layout, written to `exports/`):
+**6. Export verified cases as training data** (nnU-Net / MONAI layout, saved to `exports/`):
 
 ```bash
 python scripts/export_verified.py
 ```
 
-**Your own data:** upload a study folder in Orthanc (**Upload**), then run `python run_ai.py`. If the T2 series has another name, add `--series "<name>"`.
+**Your own data:** in **Orthanc**, click **Upload** and add a study folder, then run `python run_ai.py`. If the T2 series has another name, add `--series "<name>"`.
 
 ## Known limitations
 
