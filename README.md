@@ -49,11 +49,11 @@ python run_ai.py
 
 **2. Read.** In the review panel, click **Open in viewer**. For multiparametric reading, use OHIF's **Basic Viewer**: layout **1 × 3**, drag in the T2 (`t2_tse_tra`), ADC (`…_ADC`) and high-b (`…CALC_BVAL`) series, and turn on **˅ → Image Slice Sync**.
 
-<!-- GIF: docs/mpmri.gif -->
+![Reading T2, ADC and high-b side by side with the AI outline](docs/mpmri.gif)
 
 **3. Correct** (if needed). In OHIF **Segmentation** mode, fix the AI outline with the brush and eraser, then **Export → DICOM SEG → Create new series**, named `Reviewed prostate_mri_anatomy v1 <your initials>`.
 
-<!-- GIF: docs/edit.gif -->
+![Correcting the AI outline and saving it as a new series](docs/edit.gif)
 
 **4. Decide** in the review panel:
 
@@ -65,7 +65,7 @@ python run_ai.py
 
 The [review guide](docs/review_guide.md) explains each case in detail.
 
-<!-- GIF: docs/review.gif -->
+![Recording a decision in the review panel](docs/review.gif)
 
 **5. Compare with expert outlines** (Dice and volumes):
 
