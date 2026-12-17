@@ -7,7 +7,7 @@ code as review.py, so labels and the log are identical.
 
 Run (Orthanc must be running; uses the 'monai' environment, nothing new to install):
     conda activate monai
-    python ~/prostate_platform/scripts/review_panel.py
+    python scripts/review_panel.py
 Then open http://127.0.0.1:8100
 """
 import csv
@@ -25,7 +25,8 @@ import review  # noqa: E402  (same folder)
 
 ORTHANC, AUTH = review.ORTHANC, review.AUTH
 OHIF = "http://127.0.0.1:8000/ohif/segmentation?StudyInstanceUIDs="
-COMPARISON = os.path.expanduser("~/prostate_platform/results/comparison.csv")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo folder (scripts/..)
+COMPARISON = os.path.join(ROOT, "results", "comparison.csv")
 AI_NAME = "AI prostate_mri_anatomy v1"
 
 app = FastAPI()

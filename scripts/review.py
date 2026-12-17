@@ -42,7 +42,8 @@ import requests
 
 ORTHANC = "http://localhost:8042"
 AUTH = ("orthanc", "orthanc")
-LOG = os.path.expanduser("~/prostate_platform/results/review_log.csv")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo folder (scripts/..)
+LOG = os.path.join(ROOT, "results", "review_log.csv")
 DECISION_LABELS = ["ai-accepted", "ai-edited", "ai-rejected"]
 
 

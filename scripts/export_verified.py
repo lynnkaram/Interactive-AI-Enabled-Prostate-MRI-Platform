@@ -5,7 +5,7 @@ scan it was drawn on, as a training dataset (nnU-Net / MONAI layout).
 What counts: SEG series labelled "verified" in Orthanc (accepted AI results,
 corrected copies, manual outlines). Rejected AI results are never exported.
 
-Output (~/prostate_platform/exports/verified_<date-time>/):
+Output (exports/verified_<date-time>/ inside the repo folder):
     imagesTr/<patient>_0000.nii.gz   T2 scan
     labelsTr/<patient>.nii.gz        0 = background, 1 = central gland, 2 = peripheral zone
     dataset.json                     label names, case count, nnU-Net v2 format
@@ -36,8 +36,9 @@ from compare_expert import segment_masks  # noqa: E402  (same folder)
 
 ORTHANC = "http://localhost:8042"
 AUTH = ("orthanc", "orthanc")
-OUT_ROOT = os.path.expanduser("~/prostate_platform/exports")
-LOG = os.path.expanduser("~/prostate_platform/results/review_log.csv")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo folder (scripts/..)
+OUT_ROOT = os.path.join(ROOT, "exports")
+LOG = os.path.join(ROOT, "results", "review_log.csv")
 LABELS = {"background": 0, "central gland": 1, "peripheral zone": 2}
 
 

@@ -7,7 +7,7 @@ radiologist edits can later be saved as a separate series.
 
 Usage (Orthanc and the MONAI Label server must both be running):
     conda activate monai
-    python ~/prostate_platform/scripts/save_ai_seg.py ProstateX-0004
+    python scripts/save_ai_seg.py ProstateX-0004
 
 Options:
     --series t2_tse_tra            series description to run on (default)
@@ -30,7 +30,8 @@ from pydicom.sr.codedict import codes
 ORTHANC = "http://localhost:8042"
 AUTH = ("orthanc", "orthanc")
 MONAI = "http://127.0.0.1:8000"
-OUT_DIR = os.path.expanduser("~/prostate_platform/results")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo folder (scripts/..)
+OUT_DIR = os.path.join(ROOT, "results")
 
 ANATOMY = hd.sr.CodedConcept("91723000", "SCT", "Anatomical Structure")
 PROSTATE = hd.sr.CodedConcept("41216001", "SCT", "Prostate")
