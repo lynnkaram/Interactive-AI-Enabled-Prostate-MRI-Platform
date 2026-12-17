@@ -77,7 +77,7 @@ Then in Orthanc (http://localhost:8042): **Upload**, select the `prostate_data` 
 
 ## Run
 
-Order matters: Orthanc first, then MONAI Label. Every command below is run from inside the repo folder (`docker compose` looks for `docker-compose.yml` there).
+Order matters: Orthanc first, then MONAI Label. Every command below is run from inside the repo folder (`docker compose` looks for `docker-compose.yml` there). Orthanc only needs `docker compose up -d` the first time. After that, `docker start orthanc` works from any folder.
 
 **Terminal tab 1: Orthanc and the AI server.**
 
