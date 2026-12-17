@@ -126,8 +126,6 @@ python scripts/save_ai_seg.py ProstateX-0004
 
 This runs `prostate_mri_anatomy` on the T2 axial series, converts the result to a DICOM SEG named `AI prostate_mri_anatomy v1` (central gland, peripheral zone) and uploads it to Orthanc. The original AI result is never overwritten. Use the same third tab for the commands in the steps below.
 
-This runs `prostate_mri_anatomy` on the T2 axial series, converts the result to a DICOM SEG named `AI prostate_mri_anatomy v1` (central gland, peripheral zone) and uploads it to Orthanc. The original AI result is never overwritten.
-
 **2. View T2 + ADC + high-b side by side**
 
 Open the study in OHIF's **Basic Viewer**. Then:
@@ -259,6 +257,8 @@ requirements.txt       Python packages (tested versions)
 - Accept/Edit/Reject live in a separate panel, not inside OHIF.
 - The local demo uses a shared default password and plain HTTP.
 - No cancer-detection model or fine-tuning run is included yet; both are planned for future development.
+
+With more time, these are the natural next steps: Accept/Edit/Reject buttons built into OHIF as an extension, matching the training-time preprocessing (centre cropping) to fix failures like ProstateX-0012, a lesion model on T2, ADC and high-b (e.g. the Prostate158 lesion model), and a fine-tuning run on the exported verified cases. Production use would also need proper authentication, HTTPS and a GPU inference server.
 
 ## Data and model credits
 
