@@ -116,9 +116,15 @@ Stop: `Ctrl + C` in each Terminal tab, then `docker compose stop` (from the repo
 
 **1. Run the AI and save it to the PACS**
 
+The review panel keeps tab 2 busy, so open a **third** tab (**⌘ + T**). As with every new tab, first activate the environment and go into the repo folder:
+
 ```bash
+conda activate monai
+cd Interactive-AI-Enabled-Prostate-MRI-Platform
 python scripts/save_ai_seg.py ProstateX-0004
 ```
+
+This runs `prostate_mri_anatomy` on the T2 axial series, converts the result to a DICOM SEG named `AI prostate_mri_anatomy v1` (central gland, peripheral zone) and uploads it to Orthanc. The original AI result is never overwritten. Use the same third tab for the commands in the steps below.
 
 This runs `prostate_mri_anatomy` on the T2 axial series, converts the result to a DICOM SEG named `AI prostate_mri_anatomy v1` (central gland, peripheral zone) and uploads it to Orthanc. The original AI result is never overwritten.
 
