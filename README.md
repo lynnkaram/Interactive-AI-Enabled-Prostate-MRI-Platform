@@ -41,19 +41,27 @@ Read top to bottom. Every step reads from or writes to Orthanc, which holds all 
 
 ## Install (one time)
 
+Run these one block at a time. The commands contain no `#` comments, so they paste cleanly into any terminal, including the Mac's default zsh.
+
+**1. Download the code and start Orthanc.** Orthanc's page is then at http://localhost:8042 (user and password: `orthanc` / `orthanc`).
+
 ```bash
 git clone https://github.com/lynnkaram/Interactive-AI-Enabled-Prostate-MRI-Platform.git
 cd Interactive-AI-Enabled-Prostate-MRI-Platform
+docker compose up -d
+```
 
-# 1. Orthanc
-docker compose up -d          # open http://localhost:8042 (user/password: orthanc / orthanc)
+**2. Create the Python environment.**
 
-# 2. Python environment
+```bash
 conda create -n monai -c conda-forge --override-channels python=3.11 -y
 conda activate monai
 pip install -r requirements.txt
+```
 
-# 3. MONAI Label app (the model downloads on first server start)
+**3. Download the MONAI Label app.** The model itself downloads the first time the server starts.
+
+```bash
 monailabel apps --download --name monaibundle --output ~/monai_apps
 ```
 
@@ -69,11 +77,13 @@ Then in Orthanc (http://localhost:8042): **Upload**, select the `prostate_data` 
 
 ## Run
 
-Order matters: Orthanc first, then MONAI Label.
+Order matters: Orthanc first, then MONAI Label. Every command below is run from inside the repo folder (`docker compose` looks for `docker-compose.yml` there).
+
+**Terminal tab 1: Orthanc and the AI server.**
 
 ```bash
-docker compose up -d        # if not already running
-
+cd Interactive-AI-Enabled-Prostate-MRI-Platform
+docker compose up -d
 conda activate monai
 export MONAI_LABEL_DICOMWEB_USERNAME=orthanc
 export MONAI_LABEL_DICOMWEB_PASSWORD=orthanc
@@ -82,13 +92,17 @@ monailabel start_server --app ~/monai_apps/monaibundle \
   --conf models prostate_mri_anatomy
 ```
 
-Wait for `Uvicorn running on http://0.0.0.0:8000`, leave that window open, and open a **second** Terminal tab (**⌘ + T** on a Mac). A new tab starts in your home folder, so go back into the repo folder first:
+Wait for `Uvicorn running on http://0.0.0.0:8000` and leave this tab open.
+
+**Terminal tab 2: the review panel and the scripts.** Open a second tab (**⌘ + T** on a Mac). A new tab starts in your home folder and in the `base` environment, so activate the environment and go back into the repo folder first. Replace the folder name if you cloned it elsewhere.
 
 ```bash
 conda activate monai
-cd Interactive-AI-Enabled-Prostate-MRI-Platform   # or wherever you cloned it
-python scripts/review_panel.py        # review panel at http://127.0.0.1:8100
+cd Interactive-AI-Enabled-Prostate-MRI-Platform
+python scripts/review_panel.py
 ```
+
+The review panel is then at http://127.0.0.1:8100. The workflow commands below are typed in a tab like this one, with `monai` active and inside the repo folder.
 
 | Address | What |
 |---|---|
@@ -96,7 +110,7 @@ python scripts/review_panel.py        # review panel at http://127.0.0.1:8100
 | http://127.0.0.1:8000/ohif | OHIF viewer |
 | http://127.0.0.1:8100 | Review panel |
 
-Stop: `Ctrl + C` in each Terminal, then `docker compose stop`.
+Stop: `Ctrl + C` in each Terminal tab, then `docker compose stop` (from the repo folder).
 
 ## Workflow
 
@@ -126,9 +140,11 @@ Open the study in **Segmentation** mode (the review panel has a direct link). To
 ```bash
 python scripts/review.py ProstateX-0004 accept
 python scripts/review.py ProstateX-0007 edit   --reviewed "Reviewed prostate_mri_anatomy v1 LK"
-python scripts/review.py ProstateX-0012 reject [--reviewed "Manual LK"]
+python scripts/review.py ProstateX-0012 reject
 python scripts/review.py ALL queue
 ```
+
+To reject and attach a hand-drawn outline in one step, add `--reviewed "Manual LK"` to the reject command.
 
 | Decision | AI series label | Radiologist's series | Used for training |
 |---|---|---|---|
@@ -141,8 +157,10 @@ Labels are searchable in Orthanc, and every decision is also logged to `results/
 **5. Compare AI with expert outlines**
 
 ```bash
-python scripts/compare_expert.py      # Dice + volumes → results/comparison.csv
+python scripts/compare_expert.py
 ```
+
+Prints Dice and volumes for each patient and saves them to `results/comparison.csv`.
 
 **6. Export curated annotations for training**
 
