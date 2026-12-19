@@ -8,7 +8,7 @@ A local prototype of a hospital AI workflow for prostate MRI: an AI model segmen
 
 ## Install
 
-You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) (open and running) and [Miniconda](https://docs.conda.io/en/latest/miniconda.html). Tested on macOS (Apple M4, CPU only); on Windows, use Git Bash.
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) (open and running) and [Miniconda](https://docs.conda.io/en/latest/miniconda.html). Tested on macOS (Apple M4, CPU only) and Linux.
 
 ```bash
 git clone https://github.com/lynnkaram/Interactive-AI-Enabled-Prostate-MRI-Platform.git
@@ -19,6 +19,7 @@ bash install.sh
 This installs everything, downloads five example PROSTATEx patients from NCI Imaging Data Commons and loads them into the PACS. It takes 10 to 20 minutes.
 
 **Linux:** if Docker needs `sudo`, run `sudo usermod -aG docker $USER` once, then log out and back in.
+**Windows:** not tested. Since the installer uses Bash, Windows users may try running it through Git Bash or [WSL2](https://learn.microsoft.com/windows/wsl/install) and following the Linux installation steps. Compatibility has not been verified; with WSL2, the browser tabs may not open automatically, so open the addresses that `start.py` prints.
 
 ## Run
 
