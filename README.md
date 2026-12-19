@@ -67,6 +67,10 @@ python run_ai.py
 
 ![Correcting the AI outline and saving it as a new series](docs/edit.gif)
 
+To add a new annotation, for example a lesion the AI does not segment, click **Add Segment**, rename it, draw it with the **Brush**, and export it the same way, naming the series `Manual <your initials>`.
+
+![Adding a new annotation](docs/annotate.gif)
+
 **4. Decide** in the **Review panel**:
 
 | Button | When | Result |
