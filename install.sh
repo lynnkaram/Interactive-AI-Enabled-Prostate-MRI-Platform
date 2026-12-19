@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-command installer for macOS and Linux (on Windows, run it from Git Bash).
+# One-command installer for macOS and Linux (on Windows, untested: try Git Bash or WSL2; see the README).
 # Usage, from the repo folder:   bash install.sh
 # On Linux, Docker may need sudo. Rather than running this script with sudo,
 # add yourself to the docker group once: sudo usermod -aG docker $USER (then log out and in).
